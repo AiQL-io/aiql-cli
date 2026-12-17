@@ -23,6 +23,8 @@ need curl
 need grep
 need cut
 need tr
+need find
+need head
 
 os="$(uname -s)"
 arch="$(uname -m)"
@@ -78,11 +80,21 @@ fi
 [ "$actual" = "$expected" ] || err "SHA-256 mismatch for ${archive_name} (expected ${expected}, got ${actual})"
 
 tar -xzf "${tmpdir}/${archive_name}" -C "$tmpdir"
-[ -f "${tmpdir}/aiql" ] || err "archive did not contain aiql"
+
+# cargo-dist packs Unix archives as aiql-cli-<triple>/aiql; also accept a flat aiql.
+bin=""
+if [ -f "${tmpdir}/aiql-cli-${triple}/aiql" ]; then
+  bin="${tmpdir}/aiql-cli-${triple}/aiql"
+elif [ -f "${tmpdir}/aiql" ]; then
+  bin="${tmpdir}/aiql"
+else
+  bin="$(find "$tmpdir" -type f -name aiql ! -path '*/.*' | head -n 1 || true)"
+fi
+[ -n "$bin" ] && [ -f "$bin" ] || err "archive did not contain aiql"
 
 mkdir -p "$BIN_DIR"
-chmod 755 "${tmpdir}/aiql"
-mv "${tmpdir}/aiql" "${BIN_DIR}/aiql"
+chmod 755 "$bin"
+mv "$bin" "${BIN_DIR}/aiql"
 
 say "Installed aiql to ${BIN_DIR}/aiql"
 case ":$PATH:" in

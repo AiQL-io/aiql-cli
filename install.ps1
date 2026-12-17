@@ -58,8 +58,13 @@ try {
     }
 
     Expand-Archive -Path $ArchivePath -DestinationPath $Tmp -Force
+    # Prefer a root aiql.exe; otherwise accept cargo-dist nested layouts.
     $Binary = Join-Path $Tmp "aiql.exe"
-    if (-not (Test-Path $Binary)) { throw "Archive did not contain aiql.exe" }
+    if (-not (Test-Path $Binary)) {
+        $found = Get-ChildItem -Path $Tmp -Recurse -File -Filter aiql.exe | Select-Object -First 1
+        if ($null -eq $found) { throw "Archive did not contain aiql.exe" }
+        $Binary = $found.FullName
+    }
 
     New-Item -ItemType Directory -Force -Path $BinDir | Out-Null
     Copy-Item -Force $Binary (Join-Path $BinDir "aiql.exe")
