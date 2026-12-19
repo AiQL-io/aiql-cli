@@ -1,8 +1,8 @@
 <div align="center">
   <a href="https://aiql.tech">
-    <img alt="AiQL" src="https://avatars.githubusercontent.com/u/222360598?v=4" width="96" height="96">
+    <img alt="AiQL" src="https://aiql.tech/icon.svg?v=4" width="96" height="96">
   </a>
-  <h1>aiql</h1>
+  <h1>AiQL CLI</h1>
   <p><strong>The official CLI for AiQL</strong> — ask your workspace’s knowledge, run the assistant, manage sources, and script the AiQL API from your terminal.</p>
   <p>
     <a href="https://aiql.tech">Product</a>
@@ -44,7 +44,7 @@ brew install aiql-io/tap/aiql
 curl -fsSL https://aiql.io/install.sh | sh
 ```
 
-Installs `aiql` to `~/.local/bin` by default (override with `AIQL_INSTALL_DIR`). The script verifies the SHA-256 checksum and, unless `AIQL_NO_MODIFY_PATH=1`, adds that directory to your shell rc when it is missing from `PATH`. Pin a release with `AIQL_VERSION=v0.1.0`.
+Installs the AiQL CLI (`aiql`) to `~/.local/bin` by default (override with `AIQL_INSTALL_DIR`). The script verifies the SHA-256 checksum and, unless `AIQL_NO_MODIFY_PATH=1`, adds that directory to your shell rc when it is missing from `PATH`. Pin a release with `AIQL_VERSION=v0.1.0`.
 
 ### PowerShell (Windows)
 
@@ -52,7 +52,7 @@ Installs `aiql` to `~/.local/bin` by default (override with `AIQL_INSTALL_DIR`).
 irm https://aiql.io/install.ps1 | iex
 ```
 
-Installs `aiql.exe` to `%LOCALAPPDATA%\aiql\bin` by default and adds that directory to your user `Path` unless `$env:AIQL_NO_MODIFY_PATH = "1"`.
+Installs the AiQL CLI (`aiql.exe`) to `%LOCALAPPDATA%\aiql\bin` by default and adds that directory to your user `Path` unless `$env:AIQL_NO_MODIFY_PATH = "1"`.
 
 ### npm
 
@@ -154,7 +154,7 @@ Tag convention: `vMAJOR.MINOR.PATCH` (optional prerelease suffix), for example `
 
 ## License
 
-Proprietary — see AiQL terms. Binary redistribution via these GitHub Releases is provided for installing and updating the `aiql` CLI.
+Proprietary — see AiQL terms. Binary redistribution via these GitHub Releases is provided for installing and updating the AiQL CLI.
 
 ---
 
